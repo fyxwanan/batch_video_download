@@ -5,12 +5,10 @@ FROM node:20-alpine AS deps
 WORKDIR /app
 
 # 复制依赖文件
-COPY package.json package-lock.json* ./
+COPY package.json package-lock.json* pnpm-lock.yaml* ./
 
-# 安装依赖（使用淘宝镜像加速）
-RUN npm config set registry https://registry.npmmirror.com && \
-  npm ci --only=production && \
-  npm cache clean --force
+RUN npm install -g pnpm && \
+  pnpm install
 
 # 开发阶段镜像
 FROM node:20-alpine AS builder
