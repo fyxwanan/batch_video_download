@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  video-downloader-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: video-downloader-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+      - TZ=Asia/Shanghai
+    volumes:
+      # 挂载代码目录，支持热重载
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    networks:
+      - video-downloader-network
+
+networks:
+  video-downloader-network:
+    driver: bridge

@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 自定义样式 */
+@layer base {
+  body {
+    @apply bg-slate-50;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-pending {
+    @apply bg-gray-200 text-gray-700;
+  }
+
+  .status-loading {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+
+  .status-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .status-error {
+    @apply bg-red-100 text-red-800;
+  }
+}
