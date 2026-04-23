@@ -27,10 +27,9 @@ fi
 # 选择部署模式
 echo -e "${YELLOW}请选择部署模式:${NC}"
 echo "1) 生产模式 (推荐)"
-echo "2) 开发模式"
-echo "3) 停止服务"
-echo "4) 查看日志"
-read -p "请输入选项 [1-4]: " choice
+echo "2) 停止服务"
+echo "3) 查看日志"
+read -p "请输入选项 [1-3]: " choice
 
 case $choice in
     1)
@@ -55,18 +54,12 @@ case $choice in
         fi
         ;;
     2)
-        echo -e "${GREEN}启动开发模式...${NC}"
-        docker-compose -f docker-compose.dev.yml up -d --build
-        echo -e "${GREEN}开发服务已启动，支持热重载${NC}"
-        echo -e "${GREEN}访问地址: http://localhost:3000${NC}"
-        ;;
-    3)
         echo -e "${YELLOW}停止服务...${NC}"
         docker-compose down
         docker-compose -f docker-compose.dev.yml down 2>/dev/null
         echo -e "${GREEN}服务已停止${NC}"
         ;;
-    4)
+    3)
         echo -e "${YELLOW}查看日志 (按 Ctrl+C 退出)${NC}"
         docker-compose logs -f
         ;;

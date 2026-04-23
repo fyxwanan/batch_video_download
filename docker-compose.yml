@@ -9,19 +9,16 @@ services:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:3000}
     container_name: video-downloader-app
     restart: unless-stopped
-    ports:
-      - "3000:3000"
+    network_mode: host # 使用宿主机网络，彻底解决 DNS 解析问题
     environment:
       - NODE_ENV=production
       - NEXT_TELEMETRY_DISABLED=1
       - TZ=Asia/Shanghai
+      - PORT=3000 # 应用监听 3000 端口
     volumes:
-      # 挂载日志目录（可选）
       - ./logs:/app/logs
-      # 挂载配置文件（可选）
       - ./config:/app/config:ro
-    networks:
-      - video-downloader-network
+    # 注意：host 模式下 ports 映射无效，需要移除
     healthcheck:
       test: [ "CMD", "node", "-e", "require('http').get('http://localhost:3000', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})" ]
       interval: 30s
@@ -33,26 +30,3 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-
-  # 可选：添加 Nginx 反向代理（生产环境推荐）
-  nginx:
-    image: nginx:alpine
-    container_name: video-downloader-nginx
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./ssl:/etc/nginx/ssl:ro
-    depends_on:
-      - video-downloader
-    networks:
-      - video-downloader-network
-    profiles:
-      - production
-
-networks:
-  video-downloader-network:
-    driver: bridge
-    name: video-downloader-network

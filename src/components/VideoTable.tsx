@@ -44,6 +44,7 @@ export default function VideoTable({ videos, onDownload }: VideoTableProps) {
         <thead className="bg-slate-100">
           <tr>
             <th className="px-4 py-3 text-left w-16">#</th>
+            <th className="px-4 py-3 text-left">文件预览</th>
             <th className="px-4 py-3 text-left">视频链接 (URL)</th>
             <th className="px-4 py-3 text-left w-32">状态</th>
             <th className="px-4 py-3 text-left w-44">文件名</th>
